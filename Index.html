@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💜 Pedido Especial para Meu amor 💜</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #050008;
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            text-align: center;
+            animation: fade 1s ease-out;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(40px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 2.3em;
+            margin-bottom: 25px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #b800ff, #6f00ff);
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(161,0,255, .7);
+        }
+
+        /* Ícone estilo botão */
+        .gift-box {
+            width: 160px;
+            margin: 0 auto;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+            filter: drop-shadow(0 0 12px rgba(144,0,255,.8));
+        }
+
+        @keyframes pulse {
+            0%   { transform: scale(1); }
+            50%  { transform: scale(1.12); }
+            100% { transform: scale(1); }
+        }
+
+        .instruction {
+            font-size: 1.35em;
+            margin: 18px 0 25px;
+            background: linear-gradient(90deg, #c77bff, #9d4bff);
+            -webkit-background-clip: text;
+            color: transparent;
+            font-weight: bold;
+            text-shadow: 0 0 15px rgba(167,0,255,1);
+        }
+
+        /* Galeria moderna */
+        .photos {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .photos img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 16px;
+            transition: .3s;
+            box-shadow: 0 0 15px rgba(150,0,255,.35);
+        }
+
+        .photos img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(180,0,255,.7);
+        }
+
+        /* Texto adicional */
+        .extra-text {
+            margin-top: 25px;
+            padding: 18px;
+            background: rgba(120,0,255,0.15);
+            border: 2px solid rgba(150,0,255,0.4);
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(150,0,255,0.25);
+            color: #d6aaff;
+            text-align: center;
+            font-size: 1.1em;
+            line-height: 1.6em;
+        }
+
+        /* Carta */
+        .letter {
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            width: 90%;
+            max-width: 600px;
+            transform: translate(-50%, -50%) scale(0);
+            background: #0a0013;
+            border: 2px solid #7a00ff;
+            color: #d89aff;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: left;
+            box-shadow: 0 0 40px rgba(157,0,255,.8);
+            opacity: 0;
+            transition: .5s;
+            z-index: 20;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .letter.show {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.8);
+            backdrop-filter: blur(6px);
+            opacity: 0;
+            pointer-events: none;
+            transition: .4s;
+            z-index: 15;
+        }
+
+        .overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .close-btn {
+            display: block;
+            margin: 20px auto 0;
+            padding: 15px 40px;
+            background: #7a00ff;
+            border: none;
+            font-size: 1.3em;
+            color: white;
+            border-radius: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(122,0,255,.7);
+        }
+
+        .letter img {
+            width: 100%;
+            border-radius: 12px;
+            margin: 12px 0;
+            box-shadow: 0 0 20px rgba(150,0,255,.4);
+        }
+
+    </style>
+</head>
+<body>
+
+<audio autoplay loop id="bgmusic">
+    <source src="https://files.catbox.moe/2c4asz" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>💜 Uma surpresa para minha futura esposa e meu eterno amor 💜</h1>
+
+    <img src="https://cdn-icons-png.flaticon.com/512/1827/1827504.png"
+         class="gift-box"
+         onclick="openLetter()">
+
+    <p class="instruction">👉 Amor, clica no sininho 💜</p>
+
+    <div class="photos">
+        <img src="https://files.catbox.moe/4pt8z8.jpg">
+        <img src="https://files.catbox.moe/p2mmd6.jpg">
+        <img src="https://files.catbox.moe/vf7a9c.jpg">
+        <img src="https://files.catbox.moe/1hrtel.jpg">
+    </div>
+
+    <!-- AGORA ESTÁ NO LUGAR CERTO -->
+    <div class="extra-text">
+        <p>
+           amor.. eu te amo em todas essas línguas.. 🥺 </p>
+           Eu te amo ❤️
+I love you ❤️
+Te amo ❤️
+Je t’aime ❤️
+Ti amo ❤️
+Ich liebe dich ❤️
+Я тебя люблю ❤️
+愛してる ❤️
+我爱你 ❤️
+사랑해 ❤️
+أحبك ❤️
+मैं तुमसे प्यार करता हूँ / करती हूँ ❤️
+אני אוהב אותך ❤️
+Σ' αγαπώ ❤️
+Te amo ❤️
+Seni seviyorum ❤️
+Ik hou van jou ❤️
+Jag älskar dig ❤️
+Jeg elsker deg ❤️
+Jeg elsker dig ❤️
+Rakastan sinua ❤️
+Kocham cię ❤️
+Miluji tě ❤️
+Ľúbim ťa ❤️
+Szeretlek ❤️
+Te iubesc ❤️
+Обичам те ❤️
+Волим те ❤️
+Volim te ❤️
+Ljubim te ❤️
+Я тебе кохаю ❤️
+Я цябе кахаю ❤️
+Aš tave myliu ❤️
+Es tevi mīlu ❤️
+Ma armastan sind ❤️
+Ég elska þig ❤️
+Taim i’ ngra leat ❤️
+Tha gaol agam ort ❤️
+Inħobbok ❤️
+Mahal kita ❤️
+Aku cinta kamu ❤️
+Saya cinta padamu ❤️
+Aku tresna sampeyan ❤️
+Minä rakastan sinua ❤️
+Mi amas vin ❤️
+Mən səni sevirəm ❤️
+Seni sevaman ❤️
+Ben seni sevirem ❤️
+Mo nifẹ rẹ ❤️
+Ndagukunda ❤️
+Nakupenda ❤️
+Ndinokuda ❤️
+Ke a go rata ❤️
+Ke a go rata ❤️
+Ngiyakuthanda ❤️
+Ek het jou lief ❤️
+Ndiyakuthanda ❤️
+Ngoa è fɔ́ɔ̀ ❤️
+Mi love yuh ❤️
+Mi luv yuh ❤️
+Mi laikim yu ❤️
+Aroha ahau ki a koe ❤️
+Aloha wau ia 'oe ❤️
+Hou aashiqui ❤️
+Tora doste darom ❤️
+Tôi yêu bạn ❤️
+Anh yêu em / Em yêu anh ❤️
+Saya sayang awak ❤️
+Kuu maite zaitut ❤️
+Mo chéen in k'áatech ❤️
+Kimi o aishiteru ❤️
+Naku penda ❤️
+Kocham ciebie ❤️
+Ti vogghiu beni ❤️
+Mi të dua ❤️
+Te dua ❤️
+Volim te puno ❤️
+Eg elski teg ❤️
+Ah wobɔ me dɔ ❤️
+Ninapenda wewe ❤️
+Jis pa oviu tave ❤️
+Ma dzrak dzɔ wo ❤️
+Ngikuthanda ❤️
+Mahal kita ng sobra ❤️
+Nimakukonda ❤️
+Mi kara tu ❤️
+Ndarota ❤️
+Ndagukunda cane ❤️
+Mahal na mahal kita ❤️
+Taim i’karibia yu ❤️
+Cinta padamu ❤️
+Rwy’n dy garu di ❤️
+Dw i’n dy garu di ❤️
+Te quiero ❤️
+Te estimo ❤️
+        </p>
+    </div>
+
+</div>
+
+<div id="overlay" class="overlay" onclick="closeLetter()"></div>
+
+<div id="letter" class="letter">
+    <h2 style="text-align:center; font-size:2em; color:#c77bff;">💌 Carta para você, Amor 💌</h2>
+
+    <p>Oi minha rainha, esse é o pedido mais sincero da minha vida para você.💜</p>
+
+    <p>Eu, <b>Kayque</b>, fiz isso com todo carinho do mundo só pra você.
+    Cada segundo falando com você vira o melhor segundo da minha vida.</p>
+
+    <p>Você ilumina tudo, amor. É o tesouro que o pirata aqui jamais mereceu achar… mas achou.</p>
+
+    <p>Seus erros, meus erros, nossos erros… nada disso importa.  
+    Eu só quero nós dois, juntos, fortes, até o fim.</p>
+
+    <p>Eu prometo: enquanto eu respirar, vou te amar.  
+    Meu único pensamento é ter você.</p>
+
+    <p>E agora eu preciso te fazer a pergunta mais sincera da minha vida…</p>
+
+    <div style="
+        background: #7a00ff;
+        padding:20px;
+        margin:20px 0;
+        text-align:center;
+        font-size:1.6em;
+        color:white;
+        border-radius:15px;
+        box-shadow:0 0 25px rgba(122,0,255,1);
+    ">
+        ❤️ Meu amor... você aceita namorar comigo? ❤️
+    </div>
+
+    <img src="https://files.catbox.moe/30uebb.jpg">
+    <img src="https://files.catbox.moe/94msty.jpg">
+
+    <p style="font-style:italic; margin-top:20px;">
+        (Arrasta para cima para ler a carta toda..)  
+    </p>
+
+    <p>
+        Com todo amor do mundo…  
+        <br><b>— Kayque 💜✨</b>
+    </p>
+
+    <button class="close-btn" onclick="closeLetter()">Fechar 💜</button>
+</div>
+
+<script>
+    function openLetter() {
+        document.getElementById('letter').classList.add('show');
+        document.getElementById('overlay').classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLetter() {
+        document.getElementById('letter').classList.remove('show');
+        document.getElementById('overlay').classList.remove('show');
+        document.body.style.overflow = 'auto';
+    }
+</script>
+
+</body>
+</html>
